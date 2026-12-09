@@ -207,3 +207,19 @@ model EvaluationAttachment {
 
   @@index([evaluationId])
 }
+
+// ==========================================
+// ARTÍCULOS / BLOG PÚBLICO (GESTIONADO POR EL PROFESIONAL)
+// ==========================================
+model Article {
+  id            String   @id @default(cuid())
+  title         String
+  excerpt       String?
+  content       String
+  coverImageUrl String?
+  published     Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([published, createdAt])
+}

@@ -10,6 +10,8 @@ import PatientPortalPage from './pages/PatientPortalPage';
 import AgendaPage from './pages/AgendaPage';
 import PatientsPage from './pages/PatientsPage';
 import EvaluationsPage from './pages/EvaluationsPage';
+import ArticlesAdminPage from './pages/ArticlesAdminPage';
+import ArticleDetailPage from './pages/ArticleDetailPage';
 
 function ProtectedRoute({ children, role }) {
   const { user, loading } = useAuth();
@@ -32,6 +34,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<PublicHomePage />} />
+          <Route path="/articulos/:id" element={<ArticleDetailPage />} />
           <Route
             path="/turnos"
             element={
@@ -64,6 +67,7 @@ export default function App() {
             <Route index element={<AgendaPage />} />
             <Route path="pacientes" element={<PatientsPage />} />
             <Route path="evaluaciones" element={<EvaluationsPage />} />
+            <Route path="articulos" element={<ArticlesAdminPage />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

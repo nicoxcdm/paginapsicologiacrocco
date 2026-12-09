@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
-import { Calendar, ClipboardList, LogOut, Users } from 'lucide-react';
+import { Calendar, ClipboardList, FileText, LogOut, Users } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function PanelLayout() {
@@ -50,6 +50,17 @@ export default function PanelLayout() {
               <nav className="space-y-1">
                 <NavLink to="/panel/evaluaciones" className={navClass}>
                   <ClipboardList className="w-4 h-4" /> Evaluaciones
+                </NavLink>
+              </nav>
+            </div>
+
+            <div>
+              <p className="px-3 mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Publicaciones
+              </p>
+              <nav className="space-y-1">
+                <NavLink to="/panel/articulos" className={navClass}>
+                  <FileText className="w-4 h-4" /> Artículos
                 </NavLink>
               </nav>
             </div>

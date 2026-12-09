@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, CheckCircle2, ExternalLink, MapPin, Play, ShieldCheck, Video } from 'lucide-react';
+import api from '../services/api';
 
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '5493816383046';
 const WHATSAPP_DISPLAY = '+54 9 3816 38-3046';
@@ -40,6 +42,15 @@ function TikTokIcon({ className = 'w-5 h-5' }) {
 }
 
 export default function PublicHomePage() {
+  const [articles, setArticles] = useState([]);
+
+  useEffect(() => {
+    api
+      .get('/articles')
+      .then((res) => setArticles(res.data.articles || []))
+      .catch(() => setArticles([]));
+  }, []);
+
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     'Hola, te escribo desde la web para hacer una consulta sobre turnos.'
   )}`;
@@ -243,7 +254,52 @@ export default function PublicHomePage() {
             )}
           </div>
 
-          {/* 4. INFO Y TURNERO */}
+          {/* 4. ARTÍCULOS PUBLICADOS */}
+          {articles.length > 0 && (
+            <div className="mt-12">
+              <div className="mb-6">
+                <h2 className="font-serif text-2xl font-semibold text-brand-900">
+                  Artículos y reflexiones
+                </h2>
+                <p className="text-sm text-slate-500 mt-1">
+                  Lecturas breves escritas por {PROFESSIONAL_NAME}.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {articles.map((art) => (
+                  <Link
+                    key={art.id}
+                    to={`/articulos/${art.id}`}
+                    className="group bg-white rounded-2xl border border-brand-100 overflow-hidden shadow-sm hover:border-brand-400 transition flex flex-col"
+                  >
+                    {art.coverImageUrl && (
+                      <img
+                        src={art.coverImageUrl}
+                        alt={art.title}
+                        className="w-full h-44 object-cover group-hover:scale-[1.02] transition"
+                      />
+                    )}
+                    <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <p className="text-[11px] text-brand-500 font-medium">
+                          {new Date(art.createdAt).toLocaleDateString('es-AR')}
+                        </p>
+                        <h3 className="font-serif font-semibold text-brand-900 text-base mt-1 group-hover:text-brand-700">
+                          {art.title}
+                        </h3>
+                        {art.excerpt && (
+                          <p className="text-xs text-slate-600 mt-2 line-clamp-3">{art.excerpt}</p>
+                        )}
+                      </div>
+                      <span className="mt-4 text-xs font-semibold text-brand-700">Leer artículo →</span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 5. INFO Y TURNERO */}
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
             <div className="bg-brand-50/70 p-6 rounded-2xl border border-brand-100">
               <Video className="w-6 h-6 text-brand-500 mb-3" />
