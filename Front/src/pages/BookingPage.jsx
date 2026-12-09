@@ -3,16 +3,24 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Calendar, CheckCircle2, Clock } from 'lucide-react';
 import api from '../services/api';
 
-function getTodayISO() {
+function getInitialBookingDateISO() {
   const d = new Date();
+  // Si es sábado (6) o domingo (0), salta al lunes para mostrar horarios disponibles de entrada
+  if (d.getDay() === 6) d.setDate(d.getDate() + 2);
+  if (d.getDay() === 0) d.setDate(d.getDate() + 1);
   return d.toISOString().split('T')[0];
+}
+
+function getTodayISO() {
+  return new Date().toISOString().split('T')[0];
 }
 
 export default function BookingPage() {
   const [modality, setModality] = useState('PRESENCIAL');
-  const [date, setDate] = useState(getTodayISO());
+  const [date, setDate] = useState(getInitialBookingDateISO());
   const [slots, setSlots] = useState([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
+  const [slotsError, setSlotsError] = useState('');
   const [selectedTime, setSelectedTime] = useState('');
 
   const [form, setForm] = useState({
@@ -25,15 +33,23 @@ export default function BookingPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(null);
 
-  useEffect(() => {
+  function fetchSlots() {
     setSelectedTime('');
     setLoadingSlots(true);
+    setSlotsError('');
     setError('');
     api
       .get('/public/slots', { params: { date, modality } })
       .then((res) => setSlots(res.data.slots || []))
-      .catch(() => setSlots([]))
+      .catch(() => {
+        setSlots([]);
+        setSlotsError('No se pudieron cargar los horarios. Tocá reintentar en unos segundos.');
+      })
       .finally(() => setLoadingSlots(false));
+  }
+
+  useEffect(() => {
+    fetchSlots();
   }, [date, modality]);
 
   async function handleSubmit(e) {
@@ -127,10 +143,21 @@ export default function BookingPage() {
                   <Clock className="w-4 h-4 inline mr-1" /> Horarios disponibles
                 </label>
                 {loadingSlots ? (
-                  <p className="text-xs text-slate-500">Buscando horarios...</p>
+                  <p className="text-xs text-slate-500">Buscando horarios disponibles...</p>
+                ) : slotsError ? (
+                  <div className="text-xs text-red-700 bg-red-50 p-3 rounded-lg flex items-center justify-between gap-2">
+                    <span>{slotsError}</span>
+                    <button
+                      type="button"
+                      onClick={fetchSlots}
+                      className="underline font-medium shrink-0"
+                    >
+                      Reintentar
+                    </button>
+                  </div>
                 ) : slots.length === 0 ? (
                   <p className="text-xs text-amber-700 bg-amber-50 p-3 rounded-lg">
-                    No hay horarios disponibles para esta fecha. Probá con otro día.
+                    No hay horarios disponibles para esta fecha (Lun a Vie de 09:00 a 18:00). Probá con otro día.
                   </p>
                 ) : (
                   <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
