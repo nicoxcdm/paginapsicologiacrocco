@@ -16,8 +16,8 @@ export default function LoginPage() {
     setError('');
     setLoading(true);
     try {
-      await login(email, password);
-      navigate('/panel');
+      const loggedUser = await login(email, password);
+      navigate(loggedUser.role === 'PROFESSIONAL' ? '/panel' : '/mi-cuenta');
     } catch (err) {
       setError(err.response?.data?.error || 'Credenciales incorrectas.');
     } finally {
@@ -30,7 +30,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
         <div className="flex items-center gap-2 text-brand-700 mb-4">
           <Lock className="w-5 h-5" />
-          <h1 className="text-xl font-bold">Panel Privado</h1>
+          <h1 className="font-serif text-xl font-semibold">Iniciar sesión</h1>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -66,7 +66,13 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <Link to="/" className="block text-center text-xs text-slate-500 hover:text-brand-700 mt-4">
+        <p className="text-center text-xs text-slate-500 mt-4">
+          ¿Sos paciente y no tenés cuenta?{' '}
+          <Link to="/registro" className="text-brand-700 font-medium hover:underline">
+            Registrarme
+          </Link>
+        </p>
+        <Link to="/" className="block text-center text-xs text-slate-400 hover:text-brand-700 mt-2">
           Volver al sitio público
         </Link>
       </div>

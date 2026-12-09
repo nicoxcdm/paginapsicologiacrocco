@@ -8,16 +8,25 @@ datasource db {
 }
 
 // ==========================================
-// USUARIO PROFESIONAL (PANEL PRIVADO)
+// USUARIOS (PROFESIONAL Y PACIENTES)
 // ==========================================
+enum UserRole {
+  PROFESSIONAL
+  PATIENT
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
   passwordHash String
   fullName     String
+  phone        String?
+  role         UserRole @default(PATIENT)
   matricula    String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+
+  patient      Patient?
 }
 
 // ==========================================
@@ -70,6 +79,8 @@ enum PaymentStatus {
 
 model Patient {
   id             String              @id @default(cuid())
+  userId         String?             @unique
+  user           User?               @relation(fields: [userId], references: [id], onDelete: SetNull)
   fullName       String
   phone          String
   email          String?

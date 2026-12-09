@@ -26,8 +26,11 @@ export default function PublicHomePage() {
             >
               Sacar turno
             </Link>
+            <Link to="/registro" className="text-xs font-medium text-brand-700 hover:underline">
+              Registrarme
+            </Link>
             <Link to="/login" className="text-xs text-slate-500 hover:text-brand-700">
-              Acceso profesional
+              Ingresar
             </Link>
           </div>
         </div>

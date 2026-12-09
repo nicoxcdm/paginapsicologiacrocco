@@ -17,6 +17,7 @@ async function main() {
         email,
         passwordHash,
         fullName,
+        role: 'PROFESSIONAL',
         matricula: 'M.N. 00000',
       },
     });

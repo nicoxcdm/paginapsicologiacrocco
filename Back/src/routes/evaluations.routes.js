@@ -1,5 +1,5 @@
 const { Router } = require('express');
-const { requireAuth } = require('../middlewares/auth.middleware');
+const { requireAuth, requireProfessional } = require('../middlewares/auth.middleware');
 const { evaluationUpload } = require('../middlewares/upload.middleware');
 const {
   listEvaluations,
@@ -11,7 +11,7 @@ const {
 } = require('../controllers/evaluations.controller');
 
 const router = Router();
-router.use(requireAuth);
+router.use(requireAuth, requireProfessional);
 
 router.get('/', listEvaluations);
 router.post('/', createEvaluation);

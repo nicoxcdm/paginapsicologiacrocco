@@ -4,17 +4,22 @@ import PanelLayout from './layouts/PanelLayout';
 import PublicHomePage from './pages/PublicHomePage';
 import BookingPage from './pages/BookingPage';
 import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import PatientPortalPage from './pages/PatientPortalPage';
 import AgendaPage from './pages/AgendaPage';
 import PatientsPage from './pages/PatientsPage';
 import EvaluationsPage from './pages/EvaluationsPage';
 
-function ProtectedRoute({ children }) {
+function ProtectedRoute({ children, role }) {
   const { user, loading } = useAuth();
   if (loading) {
     return <div className="min-h-screen flex items-center justify-center text-sm text-slate-500">Cargando...</div>;
   }
   if (!user) {
     return <Navigate to="/login" replace />;
+  }
+  if (role && user.role !== role) {
+    return <Navigate to={user.role === 'PROFESSIONAL' ? '/panel' : '/mi-cuenta'} replace />;
   }
   return children;
 }
@@ -27,11 +32,21 @@ export default function App() {
           <Route path="/" element={<PublicHomePage />} />
           <Route path="/turnos" element={<BookingPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/registro" element={<RegisterPage />} />
+
+          <Route
+            path="/mi-cuenta"
+            element={
+              <ProtectedRoute role="PATIENT">
+                <PatientPortalPage />
+              </ProtectedRoute>
+            }
+          />
 
           <Route
             path="/panel"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute role="PROFESSIONAL">
                 <PanelLayout />
               </ProtectedRoute>
             }

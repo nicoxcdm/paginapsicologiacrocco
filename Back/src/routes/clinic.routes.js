@@ -1,5 +1,5 @@
 const { Router } = require('express');
-const { requireAuth } = require('../middlewares/auth.middleware');
+const { requireAuth, requireProfessional } = require('../middlewares/auth.middleware');
 const { clinicalUpload } = require('../middlewares/upload.middleware');
 const {
   listAppointments,
@@ -16,7 +16,7 @@ const {
 } = require('../controllers/clinic.controller');
 
 const router = Router();
-router.use(requireAuth);
+router.use(requireAuth, requireProfessional);
 
 // Agenda y turnos
 router.get('/appointments', listAppointments);

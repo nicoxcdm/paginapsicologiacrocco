@@ -18,4 +18,11 @@ function requireAuth(req, res, next) {
   }
 }
 
-module.exports = { requireAuth };
+function requireProfessional(req, res, next) {
+  if (!req.user || req.user.role !== 'PROFESSIONAL') {
+    return res.status(403).json({ error: 'Acceso restringido al profesional.' });
+  }
+  return next();
+}
+
+module.exports = { requireAuth, requireProfessional };

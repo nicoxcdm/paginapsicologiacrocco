@@ -23,6 +23,13 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false));
   }, []);
 
+  async function register(payload) {
+    const res = await api.post('/auth/register', payload);
+    localStorage.setItem('crocco_token', res.data.token);
+    setUser(res.data.user);
+    return res.data.user;
+  }
+
   async function login(email, password) {
     const res = await api.post('/auth/login', { email, password });
     localStorage.setItem('crocco_token', res.data.token);
@@ -36,7 +43,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, register, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
