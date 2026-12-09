@@ -46,34 +46,51 @@ export default function PublicHomePage() {
       </header>
 
       <main className="flex-1">
-        <section className="max-w-5xl mx-auto px-4 py-14 md:py-20">
-          <div className="max-w-2xl">
-            <span className="inline-block px-3.5 py-1 rounded-md bg-brand-100 text-brand-700 text-xs font-semibold tracking-wider uppercase mb-4">
-              Psicología Clínica y Evaluaciones
-            </span>
-            <h1 className="font-serif text-3xl md:text-5xl font-medium text-brand-400 leading-tight">
-              Espacio de acompañamiento psicológico presencial y virtual
-            </h1>
-            <p className="mt-4 text-slate-600 text-base md:text-lg leading-relaxed">
-              Servicio de atención psicológica y evaluación a cargo del {PROFESSIONAL_NAME} ({MATRICULA}).
-              Acompañamiento a adolescentes y adultos en procesos terapéuticos individuales y
-              evaluaciones psicológicas.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/turnos"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 text-white font-medium hover:bg-brand-700 transition shadow-sm"
-              >
-                <Calendar className="w-5 h-5" /> Reservar turno online
-              </Link>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent-teal text-white font-medium hover:bg-brand-700 transition shadow-sm"
-              >
-                <MessageCircle className="w-5 h-5" /> Consulta rápida por WhatsApp
-              </a>
+        <section className="max-w-5xl mx-auto px-4 py-12 md:py-16">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
+            <div className="md:col-span-7">
+              <span className="inline-block px-3.5 py-1 rounded-md bg-brand-100 text-brand-700 text-xs font-semibold tracking-wider uppercase mb-4">
+                Psicología Clínica y Evaluaciones
+              </span>
+              <h1 className="font-serif text-3xl md:text-5xl font-medium text-brand-400 leading-tight">
+                Espacio de acompañamiento psicológico presencial y virtual
+              </h1>
+              <p className="mt-4 text-slate-600 text-base md:text-lg leading-relaxed">
+                Servicio de atención psicológica y evaluación a cargo del {PROFESSIONAL_NAME} ({MATRICULA}).
+                Acompañamiento a adolescentes y adultos en procesos terapéuticos individuales y
+                evaluaciones psicológicas.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  to="/turnos"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-600 text-white font-medium hover:bg-brand-700 transition shadow-sm"
+                >
+                  <Calendar className="w-5 h-5" /> Reservar turno online
+                </Link>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent-teal text-white font-medium hover:bg-brand-700 transition shadow-sm"
+                >
+                  <MessageCircle className="w-5 h-5" /> Consulta rápida por WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <div className="md:col-span-5 flex justify-center md:justify-end">
+              <div className="relative w-full max-w-xs sm:max-w-sm">
+                <div className="absolute -inset-2 rounded-3xl bg-brand-100/70 -z-10" />
+                <img
+                  src="/benjamin-crocco.jpg"
+                  alt={PROFESSIONAL_NAME}
+                  className="w-full h-80 sm:h-96 object-cover object-top rounded-2xl border border-brand-200 shadow-md"
+                />
+                <div className="mt-3 text-center">
+                  <p className="font-serif font-semibold text-brand-700 text-sm">{PROFESSIONAL_NAME}</p>
+                  <p className="text-xs text-slate-500">Psicólogo · {MATRICULA} · {ZONE}</p>
+                </div>
+              </div>
             </div>
           </div>
 
