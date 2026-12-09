@@ -27,10 +27,17 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4">
-      <div className="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-        <div className="flex items-center gap-2 text-brand-700 mb-4">
-          <Lock className="w-5 h-5" />
-          <h1 className="font-serif text-xl font-semibold">Iniciar sesión</h1>
+      <div className="w-full max-w-sm bg-white rounded-2xl border border-brand-100 shadow-sm p-6">
+        <div className="flex flex-col items-center mb-5">
+          <img
+            src="/logo-crocco.jpg"
+            alt="Benjamín Crocco Psicólogo"
+            className="h-20 w-auto rounded-xl object-contain mb-3"
+          />
+          <div className="flex items-center gap-2 text-brand-700">
+            <Lock className="w-4 h-4" />
+            <h1 className="font-serif text-xl font-semibold">Iniciar sesión</h1>
+          </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">

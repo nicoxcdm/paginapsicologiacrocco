@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Calendar, CheckCircle2, MapPin, MessageCircle, ShieldCheck, Video } from 'lucide-react';
 
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '5491100000000';
-const PROFESSIONAL_NAME = import.meta.env.VITE_PROFESSIONAL_NAME || 'Lic. Crocco';
+const PROFESSIONAL_NAME = import.meta.env.VITE_PROFESSIONAL_NAME || 'Lic. Benjamín Crocco';
 const MATRICULA = import.meta.env.VITE_PROFESSIONAL_MATRICULA || 'M.N. 00000';
 const ZONE = import.meta.env.VITE_PROFESSIONAL_ZONE || 'CABA / Zona Norte';
 
@@ -15,10 +15,19 @@ export default function PublicHomePage() {
     <div className="min-h-screen flex flex-col bg-white text-brand-900">
       <header className="bg-white/95 backdrop-blur border-b border-brand-100 sticky top-0 z-20">
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div>
-            <span className="font-serif font-semibold text-brand-700 text-lg">{PROFESSIONAL_NAME}</span>
-            <span className="ml-2 text-xs text-brand-500">{MATRICULA}</span>
-          </div>
+          <Link to="/" className="flex items-center gap-3">
+            <img
+              src="/logo-crocco.jpg"
+              alt="Benjamín Crocco Psicólogo"
+              className="h-11 w-auto rounded-md object-contain"
+            />
+            <div className="hidden sm:block">
+              <span className="font-serif font-semibold text-brand-700 text-base block leading-tight">
+                {PROFESSIONAL_NAME}
+              </span>
+              <span className="text-[11px] text-brand-500">{MATRICULA}</span>
+            </div>
+          </Link>
           <div className="flex items-center gap-3">
             <Link
               to="/turnos"

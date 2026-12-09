@@ -14,11 +14,18 @@ export default function PanelLayout() {
     <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
       <aside className="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-slate-200 p-4 flex flex-col justify-between">
         <div>
-          <div className="mb-6">
-            <Link to="/panel" className="text-lg font-bold text-brand-700">
-              Panel Consultorio
-            </Link>
-            <p className="text-xs text-slate-500">{user?.fullName || 'Profesional'}</p>
+          <div className="mb-6 flex items-center gap-2.5">
+            <img
+              src="/logo-crocco.jpg"
+              alt="Benjamín Crocco"
+              className="h-10 w-auto rounded-md object-contain"
+            />
+            <div>
+              <Link to="/panel" className="text-sm font-serif font-semibold text-brand-700 block leading-tight">
+                Panel Consultorio
+              </Link>
+              <p className="text-xs text-slate-500">{user?.fullName || 'Lic. Benjamín Crocco'}</p>
+            </div>
           </div>
 
           <div className="space-y-6">
