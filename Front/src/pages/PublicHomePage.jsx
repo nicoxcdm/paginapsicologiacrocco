@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Calendar, CheckCircle2, MapPin, MessageCircle, ShieldCheck, Video } from 'lucide-react';
 
-const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '5491100000000';
+const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '5493816383046';
 const PROFESSIONAL_NAME = import.meta.env.VITE_PROFESSIONAL_NAME || 'Lic. Benjamín Crocco';
 const MATRICULA = import.meta.env.VITE_PROFESSIONAL_MATRICULA || 'M.P. 4919';
 const ZONE = import.meta.env.VITE_PROFESSIONAL_ZONE || 'Tucumán';
