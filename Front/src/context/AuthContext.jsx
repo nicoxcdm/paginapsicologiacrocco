@@ -25,6 +25,11 @@ export function AuthProvider({ children }) {
 
   async function register(payload) {
     const res = await api.post('/auth/register', payload);
+    return res.data;
+  }
+
+  async function verifyEmail(email, code) {
+    const res = await api.post('/auth/verify-email', { email, code });
     localStorage.setItem('crocco_token', res.data.token);
     setUser(res.data.user);
     return res.data.user;
@@ -43,7 +48,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, register, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, register, verifyEmail, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
