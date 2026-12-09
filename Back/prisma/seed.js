@@ -18,7 +18,7 @@ async function main() {
         passwordHash,
         fullName,
         role: 'PROFESSIONAL',
-        matricula: 'M.N. 00000',
+        matricula: 'M.P. 4919',
       },
     });
     console.log(`Usuario administrador creado: ${email}`);

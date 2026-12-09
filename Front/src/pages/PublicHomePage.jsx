@@ -3,8 +3,8 @@ import { Calendar, CheckCircle2, MapPin, MessageCircle, ShieldCheck, Video } fro
 
 const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '5491100000000';
 const PROFESSIONAL_NAME = import.meta.env.VITE_PROFESSIONAL_NAME || 'Lic. Benjamín Crocco';
-const MATRICULA = import.meta.env.VITE_PROFESSIONAL_MATRICULA || 'M.N. 00000';
-const ZONE = import.meta.env.VITE_PROFESSIONAL_ZONE || 'CABA / Zona Norte';
+const MATRICULA = import.meta.env.VITE_PROFESSIONAL_MATRICULA || 'M.P. 4919';
+const ZONE = import.meta.env.VITE_PROFESSIONAL_ZONE || 'Tucumán';
 
 export default function PublicHomePage() {
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
