@@ -33,7 +33,14 @@ function createRateLimiter({ windowMs, max, message }) {
   };
 }
 
-// Fuerza bruta en login, registro, verificación y recuperación
+// Ultra-estricto para /api/auth/login (anti fuerza bruta)
+const loginLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: 'Demasiados intentos de inicio de sesión. Esperá 15 minutos e intentá de nuevo.',
+});
+
+// Fuerza bruta en registro, verificación y recuperación
 const authLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,
   max: 15,
@@ -54,4 +61,4 @@ const apiLimiter = createRateLimiter({
   message: 'Límite de solicitudes excedido. Intentá nuevamente en unos minutos.',
 });
 
-module.exports = { authLimiter, publicLimiter, apiLimiter };
+module.exports = { loginLimiter, authLimiter, publicLimiter, apiLimiter };

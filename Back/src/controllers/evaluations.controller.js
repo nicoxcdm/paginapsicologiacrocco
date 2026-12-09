@@ -1,6 +1,5 @@
-const path = require('path');
-const fs = require('fs');
 const prisma = require('../db/prisma');
+const { saveAttachmentFile, sendAttachmentDownload } = require('../services/storage.service');
 
 async function listEvaluations(req, res, next) {
   try {
@@ -128,19 +127,24 @@ async function updateEvaluation(req, res, next) {
 
 async function uploadEvaluationAttachment(req, res, next) {
   try {
+    if (req.user?.role !== 'PROFESSIONAL') {
+      return res.status(403).json({ error: 'Acceso restringido al profesional.' });
+    }
     const { evaluationId } = req.params;
     if (!req.file) {
-      return res.status(400).json({ error: 'Adjuntá un archivo válido.' });
+      return res.status(400).json({ error: 'Adjuntá un archivo válido (PDF, JPG o PNG, máx. 10 MB).' });
     }
+
+    const { fileName, storagePath } = await saveAttachmentFile('evaluations', req.file);
 
     const attachment = await prisma.evaluationAttachment.create({
       data: {
         evaluationId,
         originalName: req.file.originalname,
-        fileName: req.file.filename,
+        fileName,
         mimeType: req.file.mimetype,
         sizeBytes: req.file.size,
-        storagePath: `evaluations/${req.file.filename}`,
+        storagePath,
       },
     });
 
@@ -152,18 +156,14 @@ async function uploadEvaluationAttachment(req, res, next) {
 
 async function downloadEvaluationAttachment(req, res, next) {
   try {
+    if (req.user?.role !== 'PROFESSIONAL') {
+      return res.status(403).json({ error: 'Acceso restringido al profesional.' });
+    }
     const { id } = req.params;
     const attachment = await prisma.evaluationAttachment.findUnique({ where: { id } });
     if (!attachment) return res.status(404).json({ error: 'Archivo no encontrado.' });
 
-    const uploadsRoot = path.resolve(__dirname, '..', '..', 'uploads');
-    const fullPath = path.resolve(uploadsRoot, attachment.storagePath);
-    if (!fullPath.startsWith(uploadsRoot + path.sep) || !fs.existsSync(fullPath)) {
-      return res.status(404).json({ error: 'El archivo físico no existe en el servidor.' });
-    }
-
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    return res.download(fullPath, attachment.originalName);
+    return await sendAttachmentDownload(res, attachment);
   } catch (err) {
     return next(err);
   }

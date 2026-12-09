@@ -9,6 +9,7 @@ const {
   me,
 } = require('../controllers/auth.controller');
 const { requireAuth } = require('../middlewares/auth.middleware');
+const { loginLimiter } = require('../middlewares/rateLimiter.middleware');
 
 const router = Router();
 
@@ -17,7 +18,7 @@ router.post('/verify-email', verifyEmail);
 router.post('/resend-verification', resendVerification);
 router.post('/forgot-password', forgotPassword);
 router.post('/reset-password', resetPassword);
-router.post('/login', login);
+router.post('/login', loginLimiter, login);
 router.get('/me', requireAuth, me);
 
 module.exports = router;
