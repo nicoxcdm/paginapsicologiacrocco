@@ -49,9 +49,6 @@ export default function PublicHomePage() {
         <section className="max-w-5xl mx-auto px-4 py-12 md:py-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
             <div className="md:col-span-7">
-              <span className="inline-block px-3.5 py-1 rounded-md bg-brand-100 text-brand-700 text-xs font-semibold tracking-wider uppercase mb-4">
-                Psicología Clínica y Evaluaciones
-              </span>
               <h1 className="font-serif text-3xl md:text-5xl font-medium text-brand-400 leading-tight">
                 Espacio de acompañamiento psicológico presencial y virtual
               </h1>
