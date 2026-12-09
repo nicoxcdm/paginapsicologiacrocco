@@ -55,8 +55,8 @@ export default function PublicHomePage() {
               Espacio de acompañamiento psicológico presencial y virtual
             </h1>
             <p className="mt-4 text-slate-600 text-base md:text-lg leading-relaxed">
-              Soy {PROFESSIONAL_NAME} ({MATRICULA}). Trabajo desde un enfoque clínico integrativo,
-              acompañando a adolescentes y adultos en procesos terapéuticos individuales y
+              Servicio de atención psicológica y evaluación a cargo del {PROFESSIONAL_NAME} ({MATRICULA}).
+              Acompañamiento a adolescentes y adultos en procesos terapéuticos individuales y
               evaluaciones psicológicas.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
