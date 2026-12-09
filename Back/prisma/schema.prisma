@@ -1,0 +1,193 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// USUARIO PROFESIONAL (PANEL PRIVADO)
+// ==========================================
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  fullName     String
+  matricula    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// ==========================================
+// CONFIGURACIÓN DE DISPONIBILIDAD (TURNERO)
+// ==========================================
+model AvailabilityRule {
+  id           String   @id @default(cuid())
+  dayOfWeek    Int      // 0 = Domingo, 1 = Lunes ... 6 = Sábado
+  startTime    String   // "09:00"
+  endTime      String   // "18:00"
+  slotMinutes  Int      @default(50)
+  modality     Modality @default(AMBAS)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model BlockedSlot {
+  id        String   @id @default(cuid())
+  date      DateTime // Fecha bloqueada (YYYY-MM-DD)
+  startTime String?  // Si es null, bloquea todo el día
+  endTime   String?
+  reason    String?
+  createdAt DateTime @default(now())
+}
+
+// ==========================================
+// MÓDULO CLÍNICA (SEPARADO DE EVALUACIONES)
+// ==========================================
+enum Modality {
+  PRESENCIAL
+  VIRTUAL
+  AMBAS
+}
+
+enum AppointmentStatus {
+  PENDIENTE
+  CONFIRMADO
+  ATENDIDO
+  REPROGRAMADO
+  CANCELADO
+  CANCELADO_SOBRE_LA_HORA
+}
+
+enum PaymentStatus {
+  PENDIENTE
+  PAGADO
+  ADEUDADO
+}
+
+model Patient {
+  id             String              @id @default(cuid())
+  fullName       String
+  phone          String
+  email          String?
+  birthDate      DateTime?
+  initialReason  String?
+  modality       Modality            @default(PRESENCIAL)
+  notes          String?
+  isActive       Boolean             @default(true)
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  appointments   Appointment[]
+  evolutions     ClinicalEvolution[]
+  attachments    ClinicalAttachment[]
+}
+
+model Appointment {
+  id              String            @id @default(cuid())
+  patientId       String?
+  patient         Patient?          @relation(fields: [patientId], references: [id], onDelete: SetNull)
+
+  // Datos básicos capturados desde el turnero público o agenda
+  guestName       String
+  guestPhone      String
+  guestEmail      String?
+  reason          String?
+
+  date            DateTime          // Fecha y hora de inicio del turno
+  durationMinutes Int               @default(50)
+  modality        Modality          @default(PRESENCIAL)
+
+  status          AppointmentStatus @default(PENDIENTE)
+  paymentStatus   PaymentStatus     @default(PENDIENTE)
+  feeAmount       Decimal?          @db.Decimal(10, 2)
+  cancelledLate   Boolean           @default(false)
+  internalNotes   String?
+
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  @@index([date])
+  @@index([patientId])
+}
+
+model ClinicalEvolution {
+  id          String               @id @default(cuid())
+  patientId   String
+  patient     Patient              @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  sessionDate DateTime             @default(now())
+  content     String
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  attachments ClinicalAttachment[]
+
+  @@index([patientId, sessionDate])
+}
+
+model ClinicalAttachment {
+  id           String             @id @default(cuid())
+  patientId    String
+  patient      Patient            @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  evolutionId  String?
+  evolution    ClinicalEvolution? @relation(fields: [evolutionId], references: [id], onDelete: SetNull)
+
+  originalName String
+  fileName     String
+  mimeType     String
+  sizeBytes    Int
+  storagePath  String
+  createdAt    DateTime           @default(now())
+
+  @@index([patientId])
+}
+
+// ==========================================
+// MÓDULO EVALUACIONES (INDEPENDIENTE DE CLÍNICA)
+// ==========================================
+enum EvaluationStatus {
+  EN_PROCESO
+  INFORME_ENTREGADO
+  COBRADO
+  ADEUDADO
+}
+
+model Evaluation {
+  id             String                 @id @default(cuid())
+  subjectName    String                 // Persona evaluada
+  requester      String?                // Empresa / Institución / Particular
+  contactPhone   String?
+  contactEmail   String?
+  evaluationType String                 // Ej: "Laboral", "Psicodiagnóstico", "Jurídica", etc.
+  evaluationDate DateTime               @default(now())
+  status         EvaluationStatus       @default(EN_PROCESO)
+  paymentStatus  PaymentStatus          @default(PENDIENTE)
+  feeAmount      Decimal?               @db.Decimal(10, 2)
+  observations   String?
+  synthesis      String?
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+
+  attachments    EvaluationAttachment[]
+
+  @@index([evaluationType])
+  @@index([status])
+}
+
+model EvaluationAttachment {
+  id           String     @id @default(cuid())
+  evaluationId String
+  evaluation   Evaluation @relation(fields: [evaluationId], references: [id], onDelete: Cascade)
+
+  originalName String
+  fileName     String
+  mimeType     String
+  sizeBytes    Int
+  storagePath  String
+  createdAt    DateTime   @default(now())
+
+  @@index([evaluationId])
+}

@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (nunca subir credenciales)
+.env
+.env.local
+.env.*.local
+
+# Builds
+dist/
+build/
+
+# Archivos subidos localmente (información clínica/evaluaciones sensible)
+Back/uploads/*
+!Back/uploads/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
