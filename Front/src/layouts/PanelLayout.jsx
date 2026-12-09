@@ -16,9 +16,9 @@ export default function PanelLayout() {
         <div>
           <div className="mb-6 flex items-center gap-2.5">
             <img
-              src="/logo-crocco.jpg"
+              src="/logo-mark.png"
               alt="Benjamín Crocco"
-              className="h-10 w-auto rounded-md object-contain"
+              className="h-10 w-auto object-contain"
             />
             <div>
               <Link to="/panel" className="text-sm font-serif font-semibold text-brand-700 block leading-tight">

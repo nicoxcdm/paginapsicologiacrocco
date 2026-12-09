@@ -30,9 +30,9 @@ export default function LoginPage() {
       <div className="w-full max-w-sm bg-white rounded-2xl border border-brand-100 shadow-sm p-6">
         <div className="flex flex-col items-center mb-5">
           <img
-            src="/logo-crocco.jpg"
+            src="/logo-full.png"
             alt="Benjamín Crocco Psicólogo"
-            className="h-20 w-auto rounded-xl object-contain mb-3"
+            className="h-24 w-auto object-contain mb-3"
           />
           <div className="flex items-center gap-2 text-brand-700">
             <Lock className="w-4 h-4" />

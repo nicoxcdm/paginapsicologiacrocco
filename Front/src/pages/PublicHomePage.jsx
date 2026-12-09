@@ -17,9 +17,9 @@ export default function PublicHomePage() {
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
             <img
-              src="/logo-crocco.jpg"
+              src="/logo-mark.png"
               alt="Benjamín Crocco Psicólogo"
-              className="h-11 w-auto rounded-md object-contain"
+              className="h-11 w-auto object-contain"
             />
             <div className="hidden sm:block">
               <span className="font-serif font-semibold text-brand-700 text-base block leading-tight">
