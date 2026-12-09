@@ -156,11 +156,13 @@ async function downloadEvaluationAttachment(req, res, next) {
     const attachment = await prisma.evaluationAttachment.findUnique({ where: { id } });
     if (!attachment) return res.status(404).json({ error: 'Archivo no encontrado.' });
 
-    const fullPath = path.join(__dirname, '..', '..', 'uploads', attachment.storagePath);
-    if (!fs.existsSync(fullPath)) {
+    const uploadsRoot = path.resolve(__dirname, '..', '..', 'uploads');
+    const fullPath = path.resolve(uploadsRoot, attachment.storagePath);
+    if (!fullPath.startsWith(uploadsRoot + path.sep) || !fs.existsSync(fullPath)) {
       return res.status(404).json({ error: 'El archivo físico no existe en el servidor.' });
     }
 
+    res.setHeader('X-Content-Type-Options', 'nosniff');
     return res.download(fullPath, attachment.originalName);
   } catch (err) {
     return next(err);
